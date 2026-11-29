@@ -171,7 +171,7 @@
     $('#closeDrawer').addEventListener('click',closeVerseDrawer);
     $$('.drawer-tab').forEach(b=>b.addEventListener('click',()=>switchDrawerTab(b.dataset.tab)));
     $('#themeBtn').addEventListener('click',cycleTheme);
-    $('#readerBackground')?.addEventListener('change',e=>setReaderBackground(e.target.value));
+    $('#readerBackground')?.addEventListener('change',e=>{setReaderBackground(e.target.value);window.MyBibleAuth?.savePreferences?.({reader_background:$('#readerPage').dataset.readerBackground});});
     $('#bibleFontPlus')?.addEventListener('click',()=>changeFont(.08)); $('#bibleFontMinus')?.addEventListener('click',()=>changeFont(-.08)); $('#fontPlus').addEventListener('click',()=>changeFont(.08)); $('#fontMinus').addEventListener('click',()=>changeFont(-.08)); $('#uiFontPlus')?.addEventListener('click',()=>changeUIScale(.10)); $('#uiFontMinus')?.addEventListener('click',()=>changeUIScale(-.10)); $('#uiFontReset')?.addEventListener('click',resetUIScale);
     $('#searchBtn').addEventListener('click',openSearch); $('#closeSearch').addEventListener('click',closeSearch); $('#searchModal').addEventListener('click',e=>{if(e.target.id==='searchModal')closeSearch();});
     $('#globalSearch').addEventListener('input',debounce(runSearch,170));
@@ -596,6 +596,7 @@
     const n=Number(value);
     if(![0.75,1,1.5,2].includes(n))return;
     localStorage.setItem(STORAGE.audioVolume,String(n));
+    window.MyBibleAuth?.savePreferences?.({audio_volume:n});
     document.querySelectorAll('.audio-volume-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.volume)===n));
     const global=$('#globalAudioVolume');if(global)global.value=String(n);
     const mobile=$('#mobileAudioVolume');if(mobile)mobile.value=String(n);

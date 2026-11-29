@@ -17,6 +17,8 @@ on:
       - 'backend.js'
       - 'scripts/test-cloud-sync.mjs'
       - 'scripts/smoke-guest-import.mjs'
+      - 'scripts/smoke-account-switch.mjs'
+      - 'scripts/fake-supabase.mjs'
       - 'auth.css'
       - 'config.js'
       - 'index.html'
@@ -35,6 +37,8 @@ on:
       - 'auth.js'
       - 'auth.css'
       - 'scripts/smoke-guest-import.mjs'
+      - 'scripts/smoke-account-switch.mjs'
+      - 'scripts/fake-supabase.mjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -67,3 +71,4 @@ jobs:
           node scripts/smoke-chronology.mjs
           node scripts/smoke-bilingual.mjs
           node scripts/smoke-guest-import.mjs
+          node scripts/smoke-account-switch.mjs

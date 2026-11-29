@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mybible-shell-v174';
+const CACHE_NAME = 'mybible-shell-v175';
 const APP_SHELL = [
   './',
   './index.html',

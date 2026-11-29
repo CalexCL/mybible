@@ -19,6 +19,31 @@
     history.replaceState(null,'',url.pathname+url.search);
   }
   let recoveryMode=isRecoveryLink();
+
+  // Appearance/reading keys that a signed-in account overwrites with its cloud preferences.
+  // The signed-out (guest) values are kept aside and restored on sign-out, so one reader's
+  // settings and last position do not leak to the next person using the device.
+  const PREF_KEYS=['csb.theme','csb.fontScale','csb.uiScale','csb.originalAudioRate','csb.originalAudioVolume','csb.readerBackground','csb.position','csb.mobileReaderCollapsed'];
+  const GUEST_PREFS_KEY='mybible.guestPrefs';
+  function snapshotGuestPrefs(){
+    try{
+      if(localStorage.getItem(GUEST_PREFS_KEY))return;
+      const snap={};for(const k of PREF_KEYS)snap[k]=localStorage.getItem(k);
+      localStorage.setItem(GUEST_PREFS_KEY,JSON.stringify(snap));
+    }catch(e){console.warn('[MyBible] guest preference snapshot skipped:',e);}
+  }
+  function restoreGuestPrefs(){
+    try{
+      const raw=localStorage.getItem(GUEST_PREFS_KEY);if(!raw)return;
+      const snap=JSON.parse(raw)||{};
+      for(const k of PREF_KEYS){if(snap[k]===null||snap[k]===undefined)localStorage.removeItem(k);else localStorage.setItem(k,snap[k]);}
+      localStorage.removeItem(GUEST_PREFS_KEY);
+    }catch(e){console.warn('[MyBible] guest preference restore skipped:',e);}
+  }
+  function accountDeviceKeys(uid){return ['mybible.cloudBackup.'+uid,'mybible.guestImportDecision.'+uid,'mybible.cloudMigrated.'+uid];}
+  function hasUnsyncedChanges(uid){
+    try{return !!JSON.parse(localStorage.getItem('mybible.cloudBackup.'+uid)||'null')?.pending;}catch{return false;}
+  }
   function message(text,type='info'){ const el=document.querySelector('#authMessage'); if(!el)return; el.hidden=false; el.textContent=text; el.className='auth-message '+type; }
   function clearMessage(){ const el=document.querySelector('#authMessage'); if(el){el.hidden=true;el.textContent='';} }
 
@@ -80,6 +105,7 @@
       sub.textContent=state.user?.email || '';
       form.innerHTML='<label>Display Name 显示名称<input name="name" value="'+esc(name)+'" required></label>'+
         '<button class="auth-primary" type="submit">保存 · Save</button>'+
+        '<label class="import-clear"><input type="checkbox" id="authForgetDevice"> 退出时从本机移除我的研读资料（共用设备） · On sign-out, remove my study data from this device (shared device)</label>'+
         '<button class="auth-secondary" type="button" id="authLogout">退出登录 · Sign Out</button>';
       links.innerHTML='<div class="auth-sync-status">☁ Cloud sync active · 云端同步已启用</div>';
       links.innerHTML+='<button type="button" id="authGuestImport">Import device study data · 导入本机资料</button>';
@@ -196,6 +222,7 @@
   async function login(e){
     e.preventDefault(); clearMessage();
     const f=new FormData(e.currentTarget);
+    snapshotGuestPrefs();
     const {error}=await state.client.auth.signInWithPassword({email:String(f.get('email')).trim(),password:String(f.get('password'))});
     if(error) return message(error.message,'error');
     message('登录成功。正在启用云端同步…','success');
@@ -236,7 +263,21 @@
     setTimeout(()=>render('profile'),900);
   }
 
-  async function logout(){ await state.client.auth.signOut(); location.reload(); }
+  async function logout(){
+    clearMessage();
+    const uid=state.user?.id;
+    const forget=!!document.querySelector('#authForgetDevice')?.checked;
+    if(uid&&forget&&hasUnsyncedChanges(uid)){
+      const ok=window.confirm('此设备还有未同步到云端的更改；移除后这些更改会丢失。仍要移除吗？\nThis device has changes not yet synced to the cloud. Removing device data will lose them. Remove anyway?');
+      if(!ok)return;
+    }
+    // Clean up before signOut: the auth listener reloads the page as soon as the session ends.
+    if(uid&&forget)for(const k of accountDeviceKeys(uid))localStorage.removeItem(k);
+    restoreGuestPrefs();
+    const {error}=await state.client.auth.signOut();
+    if(error)return message(error.message,'error');
+    location.reload();
+  }
 
   async function saveProfile(e){
     e.preventDefault(); clearMessage();
@@ -257,11 +298,13 @@
       state.client.from('user_preferences').select('*').eq('user_id',state.user.id).maybeSingle()
     ]);
     if(!p.error) state.profile=p.data||null;
-    if(!u.error) state.preferences=u.data||null;
+    if(!u.error){state.preferences=u.data||null;state.prefColumns=u.data?new Set(Object.keys(u.data)):null;}
     if(state.preferences?.theme) localStorage.setItem('csb.theme',state.preferences.theme);
     if(state.preferences?.font_scale) localStorage.setItem('csb.fontScale',String(state.preferences.font_scale));
     if(state.preferences?.ui_scale) localStorage.setItem('csb.uiScale',String(state.preferences.ui_scale));
     if(state.preferences?.audio_rate) localStorage.setItem('csb.originalAudioRate',String(state.preferences.audio_rate));
+    if(state.preferences?.audio_volume) localStorage.setItem('csb.originalAudioVolume',String(state.preferences.audio_volume));
+    if(state.preferences?.reader_background) localStorage.setItem('csb.readerBackground',String(state.preferences.reader_background));
   }
 
   function ensureMobileEntry(){
@@ -304,9 +347,19 @@
     if(partial.last_book!==undefined) row.last_book=partial.last_book;
     if(partial.last_chapter!==undefined) row.last_chapter=partial.last_chapter;
     if(partial.last_mode!==undefined) row.last_mode=partial.last_mode;
-    const {error}=await state.client.from('user_preferences').upsert(row,{onConflict:'user_id'});
+    // audio_volume / reader_background need supabase/migrations/20261129_user_preferences_extras.sql.
+    // Until that migration runs, they stay device-only and the core preferences still sync.
+    const extrasKnownMissing=state.prefExtras===false||(state.prefColumns&&!state.prefColumns.has('audio_volume'));
+    const withExtras=extrasKnownMissing?row:{...row,
+      audio_volume:Number(partial.audio_volume||localStorage.getItem('csb.originalAudioVolume')||1),
+      reader_background:partial.reader_background||localStorage.getItem('csb.readerBackground')||'current'};
+    let {error}=await state.client.from('user_preferences').upsert(withExtras,{onConflict:'user_id'});
+    if(error&&withExtras!==row&&(error.code==='PGRST204'||/column/i.test(error.message||''))){
+      state.prefExtras=false;
+      ({error}=await state.client.from('user_preferences').upsert(row,{onConflict:'user_id'}));
+    }
     if(error){console.warn('[MyBible] cloud preferences save failed:',error.message);return;}
-    state.preferences={...(state.preferences||{}),...row};
+    state.preferences={...(state.preferences||{}),...(state.prefExtras===false?row:withExtras)};
   }
 
   async function saveReadingPosition(pos={}){
@@ -414,6 +467,8 @@
     state.client=window.supabase.createClient(cfg.url,apiKey,{db:{schema:cfg.schema||'public'},auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     const {data}=await state.client.auth.getSession();
     state.user=data?.session?.user||null;
+    // Signed in: keep guest settings aside. Signed out (incl. an expired session): put them back.
+    if(state.user)snapshotGuestPrefs(); else restoreGuestPrefs();
     await loadContext();
     ensureModal(); updateAccountButton();
     state.client.auth.onAuthStateChange((event,session)=>{
@@ -426,7 +481,7 @@
         else if(event==='SIGNED_OUT')open('forgot');
         return;
       }
-      if(previousUserId!==(state.user?.id||null)&&event!=='INITIAL_SESSION'){location.reload();return;}
+      if(previousUserId!==(state.user?.id||null)&&event!=='INITIAL_SESSION'){if(!state.user)restoreGuestPrefs();location.reload();return;}
       if(state.user)void loadContext().then(updateAccountButton).catch(console.warn);
       else updateAccountButton();
     });
