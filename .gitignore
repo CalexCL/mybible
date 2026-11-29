@@ -9,3 +9,9 @@ data/nkjv.json
 data/nkjv*.json
 supabase/.env
 mybible_manual_github_deploy.zip
+
+# One-off patch bundles and editor/script backups
+*.zip
+*.icon-backup
+*.bak
+*.orig

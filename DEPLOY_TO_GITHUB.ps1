@@ -79,6 +79,15 @@ if (-not (Test-Path ".git")) {
   }
 }
 
+Write-Step "Pulling latest changes from GitHub"
+git ls-remote --exit-code --heads origin $Branch *> $null
+if ($LASTEXITCODE -eq 0) {
+  git pull --rebase --autostash origin $Branch
+  if ($LASTEXITCODE -ne 0) {
+    Fail "Could not pull the latest '$Branch' from GitHub (possible conflict). Resolve it with 'git status', then run this script again."
+  }
+}
+
 Write-Step "Staging files"
 git add -A
 
