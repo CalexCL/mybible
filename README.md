@@ -15,7 +15,7 @@ A Chinese-centered Protestant Bible study web application designed for GitHub Pa
 - Parables
 - Prophecy → fulfillment
 - Covenants
-- Bible people, places and timeline starter datasets
+- Bible people, places and timeline datasets (Batch 6, 2026-11-29: +82 people, +36 places, +9 parables; every new Chinese name is checked against the CUVS passages it cites)
 - Notes, bookmarks and highlights
 - Light / Dark / Sepia / OLED modes
 - Mobile / tablet / desktop responsive layout

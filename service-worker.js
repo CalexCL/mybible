@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mybible-shell-v175';
+const CACHE_NAME = 'mybible-shell-v176';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const APP_SHELL = [
   './data/books.json',
   './data/study.json',
   './data/study_batch4.json',
+  './data/study_batch6.json',
   './data/cuvs_local.json',
   './data/people_chronology.json',
   './styles.css',

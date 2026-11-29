@@ -1,0 +1,1490 @@
+{
+ "meta": {
+  "batch": "2026-11-29-batch6",
+  "layer": "SCRIPTURE",
+  "note": "Scripture-index additions: people, places and parables, each linked to the passages that name them. Chinese names follow the CUVS text; the integrity test requires each new person/place name to appear in at least one cited CUVS passage. Map points (geo) are approximate modern locations of ancient sites and are omitted where identification is debated. No commentary or doctrinal claims are added.",
+  "source": "Scripture text (CUVS); geography: widely published site identifications, approximate"
+ },
+ "people": [
+  {
+   "name": "Seth",
+   "zh": "塞特",
+   "role": "Son of Adam and Eve, born after Abel's death",
+   "refs": [
+    "Genesis 4:25-26",
+    "Genesis 5:3-8",
+    "Luke 3:38"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Enoch",
+   "zh": "以诺",
+   "role": "Descendant of Seth who walked with God and was taken by God",
+   "refs": [
+    "Genesis 5:18-24",
+    "Hebrews 11:5",
+    "Jude 1:14-15"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Methuselah",
+   "zh": "玛土撒拉",
+   "role": "Son of Enoch; longest recorded lifespan (969 years)",
+   "refs": [
+    "Genesis 5:21-27"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Shem",
+   "zh": "闪",
+   "role": "Son of Noah; ancestor of Abraham's line",
+   "refs": [
+    "Genesis 9:18-27",
+    "Genesis 11:10-26"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Lot",
+   "zh": "罗得",
+   "role": "Abraham's nephew; rescued from Sodom",
+   "refs": [
+    "Genesis 11:27-31",
+    "Genesis 13:1-13",
+    "Genesis 19:1-29",
+    "2 Peter 2:7-8"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Melchizedek",
+   "zh": "麦基洗德",
+   "role": "King of Salem and priest of God Most High who blessed Abram",
+   "refs": [
+    "Genesis 14:18-20",
+    "Psalms 110:4",
+    "Hebrews 7:1-17"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Hagar",
+   "zh": "夏甲",
+   "role": "Egyptian servant of Sarai; mother of Ishmael",
+   "refs": [
+    "Genesis 16:1-16",
+    "Genesis 21:8-21",
+    "Galatians 4:22-25"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Ishmael",
+   "zh": "以实玛利",
+   "role": "Son of Abraham and Hagar",
+   "refs": [
+    "Genesis 16:11-16",
+    "Genesis 21:9-21",
+    "Genesis 25:12-18"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Rebekah",
+   "zh": "利百加",
+   "role": "Wife of Isaac; mother of Esau and Jacob",
+   "refs": [
+    "Genesis 25:20-28",
+    "Genesis 27:5-17",
+    "Romans 9:10-13"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Esau",
+   "zh": "以扫",
+   "role": "Elder twin of Jacob who sold his birthright",
+   "refs": [
+    "Genesis 25:24-34",
+    "Genesis 27:30-41",
+    "Genesis 33:1-16",
+    "Hebrews 12:16-17"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Laban",
+   "zh": "拉班",
+   "role": "Brother of Rebekah; father of Leah and Rachel",
+   "refs": [
+    "Genesis 29:13-30",
+    "Genesis 31:17-55"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Leah",
+   "zh": "利亚",
+   "role": "Elder daughter of Laban; wife of Jacob; mother of Judah and Levi",
+   "refs": [
+    "Genesis 29:16-35",
+    "Genesis 49:31"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Rachel",
+   "zh": "拉结",
+   "role": "Younger daughter of Laban; wife of Jacob; mother of Joseph and Benjamin",
+   "refs": [
+    "Genesis 29:6-30",
+    "Genesis 30:22-24",
+    "Genesis 35:16-20"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Judah",
+   "zh": "犹大",
+   "role": "Son of Jacob and Leah; ancestor of the royal tribe",
+   "refs": [
+    "Genesis 29:35",
+    "Genesis 38:1-30",
+    "Genesis 44:18-34",
+    "Genesis 49:8-12"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Benjamin",
+   "zh": "便雅悯",
+   "role": "Youngest son of Jacob and Rachel",
+   "refs": [
+    "Genesis 35:16-18",
+    "Genesis 43:29-34",
+    "Genesis 45:12-14"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Miriam",
+   "zh": "米利暗",
+   "role": "Prophetess; sister of Moses and Aaron",
+   "refs": [
+    "Exodus 15:20-21",
+    "Numbers 12:1-15",
+    "Numbers 20:1"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Jethro",
+   "zh": "叶忒罗",
+   "role": "Priest of Midian; father-in-law of Moses",
+   "refs": [
+    "Exodus 3:1",
+    "Exodus 18:1-27"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Caleb",
+   "zh": "迦勒",
+   "role": "Faithful spy from Judah who inherited Hebron",
+   "refs": [
+    "Numbers 13:30",
+    "Numbers 14:6-24",
+    "Joshua 14:6-15"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Rahab",
+   "zh": "喇合",
+   "role": "Woman of Jericho who hid the Israelite spies",
+   "refs": [
+    "Joshua 2:1-21",
+    "Joshua 6:22-25",
+    "Hebrews 11:31",
+    "James 2:25"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Achan",
+   "zh": "亚干",
+   "role": "Israelite who took devoted things at Jericho",
+   "refs": [
+    "Joshua 7:1-26"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Barak",
+   "zh": "巴拉",
+   "role": "Military leader who fought Sisera with Deborah",
+   "refs": [
+    "Judges 4:6-16",
+    "Judges 5:1",
+    "Hebrews 11:32"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Jephthah",
+   "zh": "耶弗他",
+   "role": "Judge of Israel from Gilead",
+   "refs": [
+    "Judges 11:1-40",
+    "Hebrews 11:32"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Samson",
+   "zh": "参孙",
+   "role": "Nazirite judge of Israel known for his strength",
+   "refs": [
+    "Judges 13:24-25",
+    "Judges 16:4-31",
+    "Hebrews 11:32"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Naomi",
+   "zh": "拿俄米",
+   "role": "Mother-in-law of Ruth who returned to Bethlehem",
+   "refs": [
+    "Ruth 1:1-22",
+    "Ruth 4:13-17"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Hannah",
+   "zh": "哈拿",
+   "role": "Mother of Samuel whose prayer was answered",
+   "refs": [
+    "1 Samuel 1:1-28",
+    "1 Samuel 2:1-10"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Eli",
+   "zh": "以利",
+   "role": "Priest at Shiloh who raised Samuel",
+   "refs": [
+    "1 Samuel 1:9-17",
+    "1 Samuel 3:1-18",
+    "1 Samuel 4:12-18"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Goliath",
+   "zh": "歌利亚",
+   "role": "Philistine champion defeated by David",
+   "refs": [
+    "1 Samuel 17:4-51"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Jonathan",
+   "zh": "约拿单",
+   "role": "Son of Saul and covenant friend of David",
+   "refs": [
+    "1 Samuel 18:1-4",
+    "1 Samuel 20:1-42",
+    "2 Samuel 1:17-27"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Bathsheba",
+   "zh": "拔示巴",
+   "role": "Wife of Uriah, later wife of David; mother of Solomon",
+   "refs": [
+    "2 Samuel 11:2-4",
+    "2 Samuel 12:24",
+    "1 Kings 1:11-31"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Nathan",
+   "zh": "拿单",
+   "role": "Prophet in David's court",
+   "refs": [
+    "2 Samuel 7:1-17",
+    "2 Samuel 12:1-15",
+    "1 Kings 1:22-27"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Absalom",
+   "zh": "押沙龙",
+   "role": "Son of David who rebelled against him",
+   "refs": [
+    "2 Samuel 15:1-14",
+    "2 Samuel 18:9-33"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Rehoboam",
+   "zh": "罗波安",
+   "role": "Son of Solomon; king of Judah when the kingdom divided",
+   "refs": [
+    "1 Kings 12:1-24",
+    "1 Kings 14:21-31"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Jeroboam",
+   "zh": "耶罗波安",
+   "role": "First king of the northern kingdom of Israel",
+   "refs": [
+    "1 Kings 11:26-40",
+    "1 Kings 12:20-33"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Ahab",
+   "zh": "亚哈",
+   "role": "King of Israel who opposed Elijah",
+   "refs": [
+    "1 Kings 16:29-33",
+    "1 Kings 18:17-20",
+    "1 Kings 21:1-29"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Jezebel",
+   "zh": "耶洗别",
+   "role": "Wife of Ahab who promoted Baal worship",
+   "refs": [
+    "1 Kings 16:31",
+    "1 Kings 21:5-25",
+    "2 Kings 9:30-37"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Naaman",
+   "zh": "乃缦",
+   "role": "Aramean commander healed of leprosy through Elisha",
+   "refs": [
+    "2 Kings 5:1-19",
+    "Luke 4:27"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Jonah",
+   "zh": "约拿",
+   "role": "Prophet sent to Nineveh",
+   "refs": [
+    "Jonah 1:1-17",
+    "Jonah 3:1-10",
+    "Matthew 12:39-41"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Hosea",
+   "zh": "何西阿",
+   "role": "Prophet to the northern kingdom",
+   "refs": [
+    "Hosea 1:1-3"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Amos",
+   "zh": "阿摩司",
+   "role": "Shepherd of Tekoa called to prophesy to Israel",
+   "refs": [
+    "Amos 1:1",
+    "Amos 7:10-15"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Micah",
+   "zh": "弥迦",
+   "role": "Prophet from Moresheth",
+   "refs": [
+    "Micah 1:1",
+    "Jeremiah 26:18"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Hezekiah",
+   "zh": "希西家",
+   "role": "King of Judah who trusted the LORD against Assyria",
+   "refs": [
+    "2 Kings 18:1-8",
+    "2 Kings 19:14-19",
+    "2 Kings 20:1-11"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Josiah",
+   "zh": "约西亚",
+   "role": "King of Judah who renewed the covenant",
+   "refs": [
+    "2 Kings 22:1-2",
+    "2 Kings 23:1-25"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Job",
+   "zh": "约伯",
+   "role": "Blameless man of Uz tested by suffering",
+   "refs": [
+    "Job 1:1-22",
+    "Job 42:7-17",
+    "James 5:11"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Nebuchadnezzar",
+   "zh": "尼布甲尼撒",
+   "role": "King of Babylon who captured Jerusalem",
+   "refs": [
+    "2 Kings 25:1-12",
+    "Daniel 3:1-30",
+    "Daniel 4:28-37"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Cyrus",
+   "zh": "古列",
+   "role": "King of Persia who decreed the return from exile",
+   "refs": [
+    "Ezra 1:1-4",
+    "Isaiah 45:1-4",
+    "2 Chronicles 36:22-23"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Mordecai",
+   "zh": "末底改",
+   "role": "Cousin and guardian of Esther",
+   "refs": [
+    "Esther 2:5-7",
+    "Esther 4:12-14",
+    "Esther 10:3"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Zechariah (father of John the Baptist)",
+   "zh": "撒迦利亚",
+   "role": "Priest; husband of Elizabeth; father of John the Baptist",
+   "refs": [
+    "Luke 1:5-23",
+    "Luke 1:59-79",
+    "Luke 3:2"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Elizabeth",
+   "zh": "伊利莎白",
+   "role": "Wife of Zechariah; mother of John the Baptist",
+   "refs": [
+    "Luke 1:5-25",
+    "Luke 1:39-45",
+    "Luke 1:57-60"
+   ],
+   "source": "SCRIPTURE",
+   "zhCheck": {
+    "ref": "Luke 1:5",
+    "source": "CUVS online fallback used by the Reader for this chapter (midvash/bible-data), checked 2026-11-29"
+   }
+  },
+  {
+   "name": "Simeon",
+   "zh": "西面",
+   "role": "Righteous man in Jerusalem who blessed the infant Jesus",
+   "refs": [
+    "Luke 2:25-35"
+   ],
+   "source": "SCRIPTURE",
+   "zhCheck": {
+    "ref": "Luke 2:25",
+    "source": "CUVS online fallback used by the Reader for this chapter (midvash/bible-data), checked 2026-11-29"
+   }
+  },
+  {
+   "name": "Anna",
+   "zh": "亚拿",
+   "role": "Prophetess who spoke of the infant Jesus in the temple",
+   "refs": [
+    "Luke 2:36-38"
+   ],
+   "source": "SCRIPTURE",
+   "zhCheck": {
+    "ref": "Luke 2:36",
+    "source": "CUVS online fallback used by the Reader for this chapter (midvash/bible-data), checked 2026-11-29"
+   }
+  },
+  {
+   "name": "Andrew",
+   "zh": "安得烈",
+   "role": "Apostle; brother of Simon Peter",
+   "refs": [
+    "John 1:35-42",
+    "Matthew 4:18-20",
+    "John 6:8-9"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "James (son of Zebedee)",
+   "zh": "雅各",
+   "role": "Apostle; brother of John; first apostle martyred",
+   "refs": [
+    "Matthew 4:21-22",
+    "Mark 5:37",
+    "Acts 12:1-2"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "James (brother of the Lord)",
+   "zh": "雅各",
+   "role": "Brother of Jesus; leader in the Jerusalem church",
+   "refs": [
+    "Acts 15:13-21",
+    "Galatians 1:19",
+    "James 1:1"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Matthew",
+   "zh": "马太",
+   "role": "Tax collector called to be an apostle",
+   "refs": [
+    "Matthew 9:9-13",
+    "Matthew 10:3"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Thomas",
+   "zh": "多马",
+   "role": "Apostle who confessed the risen Jesus as Lord and God",
+   "refs": [
+    "John 11:16",
+    "John 20:24-29"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Philip (apostle)",
+   "zh": "腓力",
+   "role": "Apostle from Bethsaida",
+   "refs": [
+    "John 1:43-46",
+    "John 6:5-7",
+    "John 14:8-11"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Nathanael",
+   "zh": "拿但业",
+   "role": "Disciple from Cana brought to Jesus by Philip",
+   "refs": [
+    "John 1:45-51",
+    "John 21:2"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Judas Iscariot",
+   "zh": "加略人犹大",
+   "role": "Apostle who betrayed Jesus",
+   "refs": [
+    "Matthew 26:14-16",
+    "Matthew 26:47-50",
+    "Matthew 27:3-5"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Mary Magdalene",
+   "zh": "抹大拉的马利亚",
+   "role": "Follower of Jesus; first witness of the risen Lord",
+   "refs": [
+    "Luke 8:1-3",
+    "John 20:1-18"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Martha",
+   "zh": "马大",
+   "role": "Sister of Mary and Lazarus of Bethany",
+   "refs": [
+    "Luke 10:38-42",
+    "John 11:1-44"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Mary (of Bethany)",
+   "zh": "马利亚",
+   "role": "Sister of Martha and Lazarus who anointed Jesus",
+   "refs": [
+    "Luke 10:38-42",
+    "John 11:28-32",
+    "John 12:1-8"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Lazarus",
+   "zh": "拉撒路",
+   "role": "Brother of Martha and Mary, raised by Jesus",
+   "refs": [
+    "John 11:1-44",
+    "John 12:1-11"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Nicodemus",
+   "zh": "尼哥底母",
+   "role": "Pharisee and ruler who came to Jesus by night",
+   "refs": [
+    "John 3:1-21",
+    "John 7:50-51",
+    "John 19:39"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Zacchaeus",
+   "zh": "撒该",
+   "role": "Chief tax collector of Jericho",
+   "refs": [
+    "Luke 19:1-10"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Pontius Pilate",
+   "zh": "彼拉多",
+   "role": "Roman governor who sentenced Jesus",
+   "refs": [
+    "Matthew 27:11-26",
+    "John 18:28-38",
+    "1 Timothy 6:13"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Caiaphas",
+   "zh": "该亚法",
+   "role": "High priest at Jesus' trial",
+   "refs": [
+    "Matthew 26:57-66",
+    "John 11:49-52",
+    "John 18:13-14"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Herod the Great",
+   "zh": "希律王",
+   "role": "King of Judea at Jesus' birth",
+   "refs": [
+    "Matthew 2:1-18",
+    "Luke 1:5"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Joseph of Arimathea",
+   "zh": "亚利马太人约瑟",
+   "role": "Council member who buried Jesus",
+   "refs": [
+    "Matthew 27:57-60",
+    "John 19:38-42"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Gamaliel",
+   "zh": "迦玛列",
+   "role": "Pharisee and teacher of the law; Paul's teacher",
+   "refs": [
+    "Acts 5:34-39",
+    "Acts 22:3"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Philip (evangelist)",
+   "zh": "腓利",
+   "role": "One of the Seven; preached in Samaria and to the Ethiopian",
+   "refs": [
+    "Acts 6:5",
+    "Acts 8:4-40",
+    "Acts 21:8-9"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Ananias (of Damascus)",
+   "zh": "亚拿尼亚",
+   "role": "Disciple who laid hands on Saul",
+   "refs": [
+    "Acts 9:10-19",
+    "Acts 22:12-16"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Cornelius",
+   "zh": "哥尼流",
+   "role": "Roman centurion who received the gospel",
+   "refs": [
+    "Acts 10:1-48"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Lydia",
+   "zh": "吕底亚",
+   "role": "Seller of purple goods converted at Philippi",
+   "refs": [
+    "Acts 16:14-15",
+    "Acts 16:40"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Silas",
+   "zh": "西拉",
+   "role": "Paul's companion on the second missionary journey",
+   "refs": [
+    "Acts 15:22-40",
+    "Acts 16:19-40",
+    "1 Peter 5:12"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Apollos",
+   "zh": "亚波罗",
+   "role": "Eloquent teacher from Alexandria",
+   "refs": [
+    "Acts 18:24-28",
+    "1 Corinthians 3:4-6"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Mark (John Mark)",
+   "zh": "马可",
+   "role": "Companion of Barnabas and Paul",
+   "refs": [
+    "Acts 12:12",
+    "Acts 15:37-39",
+    "2 Timothy 4:11"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Luke",
+   "zh": "路加",
+   "role": "Physician and companion of Paul",
+   "refs": [
+    "Colossians 4:14",
+    "2 Timothy 4:11",
+    "Philemon 1:24"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Titus",
+   "zh": "提多",
+   "role": "Gentile co-worker of Paul",
+   "refs": [
+    "2 Corinthians 7:6-7",
+    "Galatians 2:1-3",
+    "Titus 1:4-5"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Phoebe",
+   "zh": "非比",
+   "role": "Servant of the church at Cenchreae",
+   "refs": [
+    "Romans 16:1-2"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Epaphras",
+   "zh": "以巴弗",
+   "role": "Co-worker of Paul from Colossae",
+   "refs": [
+    "Colossians 1:7",
+    "Colossians 4:12-13"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Philemon",
+   "zh": "腓利门",
+   "role": "Believer to whom Paul wrote about Onesimus",
+   "refs": [
+    "Philemon 1:1-7"
+   ],
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Onesimus",
+   "zh": "阿尼西母",
+   "role": "Slave of Philemon who became a brother in Christ",
+   "refs": [
+    "Philemon 1:10-16",
+    "Colossians 4:9"
+   ],
+   "source": "SCRIPTURE"
+  }
+ ],
+ "places": [
+  {
+   "name": "Joppa",
+   "zh": "约帕",
+   "type": "Port city",
+   "refs": [
+    "Jonah 1:3",
+    "Acts 9:36-43",
+    "Acts 10:5-8"
+   ],
+   "note": "Mediterranean port. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    32.054,
+    34.752
+   ]
+  },
+  {
+   "name": "Tyre",
+   "zh": "推罗",
+   "type": "Phoenician port city",
+   "refs": [
+    "1 Kings 5:1",
+    "Ezekiel 27:1-3",
+    "Mark 7:24"
+   ],
+   "note": "Phoenician trading city. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    33.271,
+    35.196
+   ]
+  },
+  {
+   "name": "Sidon",
+   "zh": "西顿",
+   "type": "Phoenician city",
+   "refs": [
+    "Genesis 10:15",
+    "Matthew 15:21",
+    "Acts 27:3"
+   ],
+   "note": "Phoenician city north of Tyre. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    33.563,
+    35.369
+   ]
+  },
+  {
+   "name": "Gaza",
+   "zh": "迦萨",
+   "type": "Philistine city",
+   "refs": [
+    "Judges 16:1-3",
+    "Judges 16:21",
+    "Acts 8:26"
+   ],
+   "note": "Southern coastal city of the Philistines. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    31.5,
+    34.46
+   ]
+  },
+  {
+   "name": "Megiddo",
+   "zh": "米吉多",
+   "type": "Fortified city",
+   "refs": [
+    "Judges 5:19",
+    "1 Kings 9:15",
+    "2 Kings 23:29"
+   ],
+   "note": "Strategic city overlooking the Jezreel Valley. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    32.585,
+    35.184
+   ]
+  },
+  {
+   "name": "Dan",
+   "zh": "但",
+   "type": "Northern city",
+   "refs": [
+    "Judges 18:27-31",
+    "1 Kings 12:28-30"
+   ],
+   "note": "Northernmost Israelite city (“from Dan to Beersheba”). Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    33.249,
+    35.652
+   ]
+  },
+  {
+   "name": "Hazor",
+   "zh": "夏琐",
+   "type": "Canaanite city",
+   "refs": [
+    "Joshua 11:10-13",
+    "Judges 4:2"
+   ],
+   "note": "Leading city of northern Canaan in Joshua's time. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    33.017,
+    35.568
+   ]
+  },
+  {
+   "name": "Mount Nebo",
+   "zh": "尼波山",
+   "type": "Mountain",
+   "refs": [
+    "Deuteronomy 32:49-50",
+    "Deuteronomy 34:1-5"
+   ],
+   "note": "Where Moses viewed the Promised Land before he died. Point marks the traditional summit; approximate.",
+   "source": "SCRIPTURE",
+   "geo": [
+    31.768,
+    35.725
+   ]
+  },
+  {
+   "name": "Gibeon",
+   "zh": "基遍",
+   "type": "Town",
+   "refs": [
+    "Joshua 9:3-27",
+    "Joshua 10:12",
+    "1 Kings 3:4-5"
+   ],
+   "note": "Gibeonites made a treaty with Joshua; Solomon worshiped here. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    31.847,
+    35.185
+   ]
+  },
+  {
+   "name": "Mount Gerizim",
+   "zh": "基利心山",
+   "type": "Mountain",
+   "refs": [
+    "Deuteronomy 11:29",
+    "Deuteronomy 27:12"
+   ],
+   "note": "Mountain of blessing opposite Mount Ebal, near Shechem. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    32.2,
+    35.273
+   ]
+  },
+  {
+   "name": "Mount Ebal",
+   "zh": "以巴路山",
+   "type": "Mountain",
+   "refs": [
+    "Deuteronomy 11:29",
+    "Joshua 8:30-35"
+   ],
+   "note": "Mountain of the curse; Joshua built an altar here. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    32.233,
+    35.283
+   ]
+  },
+  {
+   "name": "Mount Hermon",
+   "zh": "黑门山",
+   "type": "Mountain",
+   "refs": [
+    "Deuteronomy 3:8-9",
+    "Psalms 133:3"
+   ],
+   "note": "Highest mountain at Israel's northern border. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    33.416,
+    35.857
+   ]
+  },
+  {
+   "name": "Susa",
+   "zh": "书珊",
+   "type": "Persian royal city",
+   "refs": [
+    "Nehemiah 1:1",
+    "Esther 1:2",
+    "Daniel 8:2"
+   ],
+   "note": "Royal residence of the Persian kings. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    32.19,
+    48.26
+   ]
+  },
+  {
+   "name": "Nain",
+   "zh": "拿因",
+   "type": "Village",
+   "refs": [
+    "Luke 7:11-17"
+   ],
+   "note": "Jesus raised a widow's son here. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    32.63,
+    35.35
+   ]
+  },
+  {
+   "name": "Tarsus",
+   "zh": "大数",
+   "type": "City in Cilicia",
+   "refs": [
+    "Acts 9:11",
+    "Acts 21:39",
+    "Acts 22:3"
+   ],
+   "note": "Birthplace of Paul. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    36.918,
+    34.893
+   ]
+  },
+  {
+   "name": "Pisidian Antioch",
+   "zh": "彼西底的安提阿",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Acts 13:14-50",
+    "2 Timothy 3:11"
+   ],
+   "note": "Paul preached in the synagogue here. Distinct from Syrian Antioch. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    38.306,
+    31.189
+   ]
+  },
+  {
+   "name": "Iconium",
+   "zh": "以哥念",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Acts 13:51",
+    "Acts 14:1-6"
+   ],
+   "note": "Visited on Paul's first journey. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    37.871,
+    32.485
+   ]
+  },
+  {
+   "name": "Lystra",
+   "zh": "路司得",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Acts 14:6-20",
+    "Acts 16:1-2"
+   ],
+   "note": "Paul was stoned here; Timothy's home town. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    37.578,
+    32.45
+   ]
+  },
+  {
+   "name": "Derbe",
+   "zh": "特庇",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Acts 14:20-21",
+    "Acts 16:1"
+   ],
+   "note": "Visited on Paul's first and second journeys. The exact site is debated, so it is not plotted.",
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Troas",
+   "zh": "特罗亚",
+   "type": "Port city",
+   "refs": [
+    "Acts 16:8-11",
+    "Acts 20:5-12"
+   ],
+   "note": "Where Paul received the Macedonian vision. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    39.757,
+    26.158
+   ]
+  },
+  {
+   "name": "Berea",
+   "zh": "庇哩亚",
+   "type": "City in Macedonia",
+   "refs": [
+    "Acts 17:10-14"
+   ],
+   "note": "Bereans examined the Scriptures daily. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    40.523,
+    22.202
+   ]
+  },
+  {
+   "name": "Athens",
+   "zh": "雅典",
+   "type": "City in Greece",
+   "refs": [
+    "Acts 17:15-34"
+   ],
+   "note": "Paul spoke at the Areopagus. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    37.972,
+    23.726
+   ]
+  },
+  {
+   "name": "Malta",
+   "zh": "米利大",
+   "type": "Island",
+   "refs": [
+    "Acts 28:1-10"
+   ],
+   "note": "Paul was shipwrecked here. Point marks the island; approximate.",
+   "source": "SCRIPTURE",
+   "geo": [
+    35.9,
+    14.45
+   ]
+  },
+  {
+   "name": "Colossae",
+   "zh": "歌罗西",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Colossians 1:2",
+    "Colossians 4:12-13"
+   ],
+   "note": "Church addressed in Colossians. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    37.788,
+    29.261
+   ]
+  },
+  {
+   "name": "Smyrna",
+   "zh": "士每拿",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Revelation 1:11",
+    "Revelation 2:8-11"
+   ],
+   "note": "One of the seven churches of Revelation. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    38.42,
+    27.14
+   ]
+  },
+  {
+   "name": "Pergamum",
+   "zh": "别迦摩",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Revelation 1:11",
+    "Revelation 2:12-17"
+   ],
+   "note": "One of the seven churches of Revelation. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    39.132,
+    27.184
+   ]
+  },
+  {
+   "name": "Thyatira",
+   "zh": "推雅推喇",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Acts 16:14",
+    "Revelation 2:18-29"
+   ],
+   "note": "Lydia's home city; one of the seven churches. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    38.917,
+    27.836
+   ]
+  },
+  {
+   "name": "Sardis",
+   "zh": "撒狄",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Revelation 1:11",
+    "Revelation 3:1-6"
+   ],
+   "note": "One of the seven churches of Revelation. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    38.488,
+    28.04
+   ]
+  },
+  {
+   "name": "Philadelphia",
+   "zh": "非拉铁非",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Revelation 1:11",
+    "Revelation 3:7-13"
+   ],
+   "note": "One of the seven churches of Revelation. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    38.35,
+    28.517
+   ]
+  },
+  {
+   "name": "Laodicea",
+   "zh": "老底嘉",
+   "type": "City in Asia Minor",
+   "refs": [
+    "Colossians 4:13-16",
+    "Revelation 3:14-22"
+   ],
+   "note": "One of the seven churches of Revelation. Map point is an approximate modern location of the ancient site.",
+   "source": "SCRIPTURE",
+   "geo": [
+    37.836,
+    29.108
+   ]
+  },
+  {
+   "name": "Emmaus",
+   "zh": "以马忤斯",
+   "type": "Village",
+   "refs": [
+    "Luke 24:13-35"
+   ],
+   "note": "Two disciples met the risen Jesus on the road here. The site is debated, so it is not plotted.",
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Sodom",
+   "zh": "所多玛",
+   "type": "City of the plain",
+   "refs": [
+    "Genesis 13:10-13",
+    "Genesis 19:1-29"
+   ],
+   "note": "Destroyed in Abraham's time. The site is debated, so it is not plotted.",
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Golgotha",
+   "zh": "各各他",
+   "type": "Place of crucifixion",
+   "refs": [
+    "Matthew 27:33",
+    "John 19:17-18"
+   ],
+   "note": "Outside Jerusalem's walls; the precise site is debated, so it is not plotted.",
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Mount Moriah",
+   "zh": "摩利亚山",
+   "type": "Mountain",
+   "refs": [
+    "Genesis 22:2",
+    "2 Chronicles 3:1"
+   ],
+   "note": "Solomon built the temple on Mount Moriah; Genesis 22 names the land of Moriah. Not separately plotted.",
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Ai",
+   "zh": "艾",
+   "type": "Canaanite town",
+   "refs": [
+    "Joshua 7:2-5",
+    "Joshua 8:1-29"
+   ],
+   "note": "Taken by Joshua after Israel's first defeat. The site is debated, so it is not plotted.",
+   "source": "SCRIPTURE"
+  },
+  {
+   "name": "Gilgal",
+   "zh": "吉甲",
+   "type": "Camp site",
+   "refs": [
+    "Joshua 4:19-24",
+    "Joshua 5:9-10"
+   ],
+   "note": "Israel's first camp west of the Jordan. The site is debated, so it is not plotted.",
+   "source": "SCRIPTURE"
+  }
+ ],
+ "parables": [
+  {
+   "titleZh": "聪明人与无知人盖房子的比喻",
+   "titleEn": "Wise and foolish builders",
+   "refs": [
+    "Matthew 7:24-27",
+    "Luke 6:47-49"
+   ],
+   "theme": "Hearing and doing Jesus' words",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "新布与新皮袋的比喻",
+   "titleEn": "New cloth and new wineskins",
+   "refs": [
+    "Matthew 9:16-17",
+    "Mark 2:21-22",
+    "Luke 5:36-39"
+   ],
+   "theme": "The newness of the kingdom",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "灯放在灯台上的比喻",
+   "titleEn": "Lamp on a stand",
+   "refs": [
+    "Matthew 5:14-16",
+    "Mark 4:21-25",
+    "Luke 8:16-18"
+   ],
+   "theme": "Light not to be hidden",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "无花果树发嫩枝的比喻",
+   "titleEn": "Budding fig tree",
+   "refs": [
+    "Matthew 24:32-35",
+    "Mark 13:28-31",
+    "Luke 21:29-33"
+   ],
+   "theme": "Discerning the signs of the times",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "捆绑壮士的比喻",
+   "titleEn": "Binding the strong man",
+   "refs": [
+    "Matthew 12:29",
+    "Mark 3:27",
+    "Luke 11:21-22"
+   ],
+   "theme": "Jesus' authority over Satan",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "家主从库里拿出新旧东西的比喻",
+   "titleEn": "Householder's treasure",
+   "refs": [
+    "Matthew 13:52"
+   ],
+   "theme": "Disciples instructed in the kingdom",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "孩童在街市上的比喻",
+   "titleEn": "Children in the marketplace",
+   "refs": [
+    "Matthew 11:16-19",
+    "Luke 7:31-35"
+   ],
+   "theme": "Rejecting God's messengers",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "儆醒看门的比喻",
+   "titleEn": "Watchful doorkeeper",
+   "refs": [
+    "Mark 13:34-37"
+   ],
+   "theme": "Readiness for the Lord's return",
+   "source": "SCRIPTURE"
+  },
+  {
+   "titleZh": "无用仆人的比喻",
+   "titleEn": "Unprofitable servants",
+   "refs": [
+    "Luke 17:7-10"
+   ],
+   "theme": "Humble duty in serving God",
+   "source": "SCRIPTURE"
+  }
+ ]
+}
