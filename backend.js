@@ -11,6 +11,26 @@
   function safeParse(raw, fallback) {
     try { return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
   }
+  const GUEST_CATEGORIES = ['notes','bookmarks','highlights'];
+  function sameEntry(category, a, b) {
+    if (category === 'notes') return String(a?.text || '').trim() === String(b?.text || '').trim();
+    if (category === 'highlights') return (a?.color || 'gold') === (b?.color || 'gold');
+    return true; // a bookmark either exists or not
+  }
+  function fingerprintOf(data) {
+    // Stable, content-only fingerprint (ignores timestamps) used to remember the reader's decision.
+    const parts = [];
+    for (const category of GUEST_CATEGORIES) {
+      for (const ref of Object.keys(data[category] || {}).sort()) {
+        const v = data[category][ref] || {};
+        parts.push(category + '|' + ref + '|' + (category === 'notes' ? v.text || '' : category === 'highlights' ? v.color || 'gold' : ''));
+      }
+    }
+    let h = 2166136261;
+    const s = parts.join('\n');
+    for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return parts.length + ':' + (h >>> 0).toString(36);
+  }
 
   class LocalStudyBackend {
     constructor() { this.name = 'local'; }
@@ -104,40 +124,87 @@
       const cloudHasData = Object.values(cloud).some(group => Object.keys(group || {}).length);
       const localHasData = Object.values(local).some(group => Object.keys(group || {}).length);
 
-      if (!localStorage.getItem(migrationKey) && cloudHasData && localHasData) {
-        // Never silently overwrite cloud data or discard unsynced local work.
-        console.warn('[MyBible] Local study data retained separately; existing cloud data takes precedence.');
+      if (cloudHasData === false && localHasData) {
+        // Guest data on this device may belong to someone else (shared device), so it is
+        // never uploaded automatically. The reader reviews it via previewGuestImport().
+        console.info('[MyBible] Device guest study data found; waiting for the reader to review an import.');
       }
-      if (!localStorage.getItem(migrationKey) && !cloudHasData && localHasData) {
-        await this.saveStudyData(local);
-        localStorage.setItem(migrationKey, '1');
-        return local;
-      }
-
       localStorage.setItem(migrationKey, '1');
       return cloud;
     }
 
-    async importGuestData(){
-      if(!this.user||!this.client)throw new Error('Sign in before importing guest study data.');
-      const guest={
+    guestData(){
+      return {
         notes:safeParse(localStorage.getItem(KEYS.notes),{}),
         bookmarks:safeParse(localStorage.getItem(KEYS.bookmarks),{}),
         highlights:safeParse(localStorage.getItem(KEYS.highlights),{})
       };
-      const cloud=await this.loadStudyData();
-      const merged={};
-      const counts={added:0,conflicts:0};
-      for(const category of ['notes','bookmarks','highlights']){
-        merged[category]={...(cloud[category]||{})};
+    }
+    guestDecisionKey(){return 'mybible.guestImportDecision.'+this.user.id;}
+
+    // Read-only comparison of device guest data against this account. Writes nothing.
+    async previewGuestImport(current){
+      if(!this.user||!this.client)throw new Error('Sign in before importing guest study data.');
+      const guest=this.guestData();
+      const cloud=current||await this.loadStudyData();
+      const items=[];
+      for(const category of GUEST_CATEGORIES){
         for(const [ref,value] of Object.entries(guest[category]||{})){
-          if(Object.hasOwn(merged[category],ref)){counts.conflicts++;continue;}
-          merged[category][ref]=value;counts.added++;
+          const existing=cloud[category]?.[ref];
+          let status='new';
+          if(existing!==undefined)status=sameEntry(category,existing,value)?'same':'conflict';
+          items.push({category,ref,status,device:value,cloud:existing});
         }
       }
-      if(counts.added)await this.saveStudyData(merged);
-      // Guest data remains untouched for rollback; cloud records always win conflicts.
+      const fingerprint=fingerprintOf(guest);
+      const decided=localStorage.getItem(this.guestDecisionKey())===fingerprint;
+      const counts={new:0,conflict:0,same:0};
+      for(const item of items)counts[item.status]++;
+      return {items,counts,fingerprint,decided,actionable:counts.new+counts.conflict};
+    }
+
+    // Applies only the choices the reader made. choices: { "<category>|<ref>": "device"|"cloud"|"both"|"skip" }.
+    // Default for new items is "device"; default for conflicts is "cloud" (existing account data wins).
+    async applyGuestImport(choices={},options={}){
+      const preview=await this.previewGuestImport();
+      const cloud=await this.loadStudyData();
+      const merged=JSON.parse(JSON.stringify(cloud));
+      const counts={added:0,replaced:0,combined:0,kept:0,skipped:0};
+      for(const item of preview.items){
+        if(item.status==='same'){counts.kept++;continue;}
+        const key=item.category+'|'+item.ref;
+        const fallback=item.status==='new'?'device':'cloud';
+        let choice=choices[key]||fallback;
+        if(choice==='both'&&item.category!=='notes')choice='device';
+        if(item.status==='new'){
+          if(choice==='skip'||choice==='cloud'){counts.skipped++;continue;}
+          merged[item.category][item.ref]=JSON.parse(JSON.stringify(item.device));counts.added++;
+        }else if(choice==='device'){
+          merged[item.category][item.ref]=JSON.parse(JSON.stringify(item.device));counts.replaced++;
+        }else if(choice==='both'){
+          const cloudText=String(item.cloud?.text||'').trim();
+          const deviceText=String(item.device?.text||'').trim();
+          merged.notes[item.ref]={text:cloudText+'\n\n— 本机导入 · Imported from device —\n'+deviceText,updated:Date.now()};
+          counts.combined++;
+        }else{counts.kept++;}
+      }
+      if(counts.added||counts.replaced||counts.combined)await this.saveStudyData(merged);
+      localStorage.setItem(this.guestDecisionKey(),preview.fingerprint);
+      if(options.clearDeviceCopy){
+        for(const key of Object.values(KEYS))localStorage.removeItem(key);
+      }
       return {data:merged,...counts};
+    }
+
+    // Reader chose "not now": remember this exact guest dataset so the prompt does not repeat.
+    dismissGuestImport(fingerprint){
+      if(this.user&&fingerprint)localStorage.setItem(this.guestDecisionKey(),fingerprint);
+    }
+
+    // Backwards-compatible: import new items only, never overwrite existing account entries.
+    async importGuestData(){
+      const outcome=await this.applyGuestImport({});
+      return {...outcome,conflicts:outcome.kept};
     }
 
     async saveStudyData(data) {

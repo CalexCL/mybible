@@ -14,7 +14,7 @@ MyBible connects to the existing **mybible** Supabase project. The public browse
 ## Important limitations
 
 - Do not claim that real two-device synchronization is accepted until login, updates, offline editing, account switching, and conflict handling are tested using real test accounts.
-- When an account already contains cloud study data and this browser has separate guest data, the adapter **does not silently merge or overwrite** those datasets. Guest/local data remains intact pending an explicit import workflow.
+- Guest (signed-out) study data on a device is **never uploaded automatically**, even into an empty account, because a shared device's guest data may belong to someone else. After sign-in the reader sees a prompt and reviews each item (see "Guest data import" below).
 - Last edit to the same verse on two devices is resolved by cloud update ordering; user-facing conflict resolution is not yet implemented.
 - The signed-in cloud backup is stored on the browser device, so users should protect their devices.
 - Never bulk-clear personal study tables or disable RLS to work around synchronization errors.
@@ -28,5 +28,13 @@ GitHub Actions runs `scripts/test-cloud-sync.mjs` on backend/auth changes, cover
 
 1. Test registration/email verification/login/logout/password recovery.
 2. Test two-device updates and reconnection with dedicated dummy accounts.
-3. Implement an explicit, reviewable guest-to-account import for browsers already holding local study data alongside nonempty cloud accounts.
+3. ~~Implement an explicit, reviewable guest-to-account import~~ — done 2026-11-29 (see below); still to be tried with a real account.
 4. Verify privacy and account-switch isolation, resolve remaining cloud preference integration gaps.
+
+## Guest data import (2026-11-29)
+
+- After sign-in, if this device holds guest notes/bookmarks/highlights that differ from the account, a small prompt offers **Review**. My Account → *Import device study data* opens the same screen.
+- Each item is listed: **new** items are pre-ticked and can be unticked; items that **differ** default to *Keep account version*, with *Use device version* or (notes only) *Keep both* (account text, then device text under a divider). Identical items are counted but not listed.
+- Nothing is written until *Import selected*. *Not now* remembers that exact guest dataset for this account, so the prompt only returns if guest data changes.
+- The device's guest copy is kept unless the reader ticks *Remove the guest copy from this device after import*.
+- Covered by `scripts/test-cloud-sync.mjs` (logic) and `scripts/smoke-guest-import.mjs` (browser, fake Supabase client — no live data touched).

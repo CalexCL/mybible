@@ -82,21 +82,12 @@
         '<button class="auth-primary" type="submit">保存 · Save</button>'+
         '<button class="auth-secondary" type="button" id="authLogout">退出登录 · Sign Out</button>';
       links.innerHTML='<div class="auth-sync-status">☁ Cloud sync active · 云端同步已启用</div>';
-      links.innerHTML+='<button type="button" id="authGuestImport">Import guest study data · 导入本机资料</button>';
-      links.querySelector('#authGuestImport').onclick=async()=>{
-        const approved=window.confirm('Import local notes, bookmarks and highlights? Existing cloud entries will be preserved.');
-        if(!approved)return;
-        const button=links.querySelector('#authGuestImport');
-        button.disabled=true;
-        try{
-          const store=await window.MyBibleBackend.createBackend();
-          const outcome=await store.importGuestData();
-          message('Imported '+outcome.added+' new items; '+outcome.conflicts+' existing entries kept.','success');
-          setTimeout(()=>location.reload(),900);
-        }catch(error){message(error.message,'error');button.disabled=false;}
-      };
+      links.innerHTML+='<button type="button" id="authGuestImport">Import device study data · 导入本机资料</button>';
+      links.querySelector('#authGuestImport').onclick=()=>reviewGuestImport();
       form.onsubmit=saveProfile;
       form.querySelector('#authLogout').onclick=logout;
+    } else if(mode==='import'){
+      renderImport(title,sub,form,links);
     } else {
       title.textContent='登录 · Sign In';
       sub.textContent='登录后同步书签、笔记、亮色标记与阅读进度。';
@@ -108,6 +99,98 @@
       form.onsubmit=login;
     }
     links.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>render(b.dataset.mode));
+  }
+
+  // ---- Guest (device) data → account import, reviewed item by item ----
+  const CATEGORY_LABEL={notes:'📝 笔记 · Note',bookmarks:'🔖 书签 · Bookmark',highlights:'🖍 亮色 · Highlight'};
+  const COLOR_LABEL={gold:'金 · Gold',blue:'蓝 · Blue',green:'绿 · Green',rose:'玫瑰 · Rose',purple:'紫 · Purple'};
+  function describe(category,value){
+    if(value===undefined)return '—';
+    if(category==='notes'){const t=String(value?.text||'').trim();return t.length>140?t.slice(0,140)+'…':(t||'(空白 · empty)');}
+    if(category==='highlights')return COLOR_LABEL[value?.color||'gold']||String(value?.color||'gold');
+    return '已加书签 · Bookmarked';
+  }
+  async function importStore(){
+    if(!state.user)throw new Error('请先登录 · Sign in first.');
+    const store=new window.MyBibleBackend.SupabaseStudyBackend({});
+    await store.init();
+    return store;
+  }
+  async function reviewGuestImport(){
+    open('import');
+    const form=document.querySelector('#authForm');
+    form.innerHTML='<p class="import-empty">正在比较本机与帐户资料… · Comparing device and account data…</p>';
+    try{
+      const store=await importStore();
+      state.importStore=store;
+      state.importPreview=await store.previewGuestImport();
+      render('import');
+    }catch(error){message(error.message,'error');}
+  }
+  function renderImport(title,sub,form,links){
+    title.textContent='导入本机资料 · Import Device Data';
+    sub.textContent='这台设备上有访客模式（未登录）时保存的研读资料。请选择要加入此帐户的项目；按「导入」之前不会更改任何资料。 · Choose what to add to this account. Nothing changes until you press Import.';
+    links.innerHTML='';
+    const preview=state.importPreview;
+    if(!preview){form.innerHTML='';return;}
+    const {counts}=preview;
+    const actionable=preview.items.filter(i=>i.status!=='same');
+    let html='<div class="import-summary"><span><b>'+counts.new+'</b> 新项目 · new</span><span><b>'+counts.conflict+'</b> 内容不同 · differ</span><span><b>'+counts.same+'</b> 帐户已有 · already in account</span></div>';
+    if(!actionable.length){
+      form.innerHTML=html+'<p class="import-empty">没有需要导入的资料。 · Nothing new to import.</p><button class="auth-secondary" type="button" id="importClose">关闭 · Close</button>';
+      form.querySelector('#importClose').onclick=()=>document.querySelector('#authModal').classList.add('hidden');
+      form.onsubmit=e=>e.preventDefault();
+      return;
+    }
+    html+='<div class="import-tools"><button type="button" data-all="on">全选新项目 · Select all new</button><button type="button" data-all="off">全不选 · Select none</button></div><div class="import-list">';
+    actionable.forEach(item=>{
+      const key=esc(item.category+'|'+item.ref);
+      html+='<div class="import-item '+item.status+'"><div class="import-head"><span class="import-cat">'+CATEGORY_LABEL[item.category]+'</span><span class="import-ref">'+esc(item.ref)+'</span></div>';
+      if(item.status==='new'){
+        html+='<label class="import-choice"><input type="checkbox" data-key="'+key+'" data-new checked> 加入帐户 · Add to account</label>';
+        if(item.category!=='bookmarks')html+='<div class="import-value"><small>本机 · Device</small>'+esc(describe(item.category,item.device))+'</div>';
+      }else{
+        html+='<div class="import-compare"><div class="import-value"><small>帐户 · Account</small>'+esc(describe(item.category,item.cloud))+'</div><div class="import-value"><small>本机 · Device</small>'+esc(describe(item.category,item.device))+'</div></div>';
+        html+='<select data-key="'+key+'" aria-label="Choose version for '+esc(item.ref)+'"><option value="cloud" selected>保留帐户版本 · Keep account version</option><option value="device">改用本机版本 · Use device version</option>'+(item.category==='notes'?'<option value="both">两者都保留 · Keep both (combine)</option>':'')+'</select>';
+      }
+      html+='</div>';
+    });
+    html+='</div><label class="import-clear"><input type="checkbox" id="importClearDevice"> 导入后移除本机的访客副本 · Remove the guest copy from this device after import</label>';
+    html+='<button class="auth-primary" type="submit" id="importApply">导入所选 · Import selected</button><button class="auth-secondary" type="button" id="importLater">暂不导入 · Not now</button>';
+    form.innerHTML=html;
+    form.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>form.querySelectorAll('input[data-new]').forEach(c=>c.checked=b.dataset.all==='on'));
+    form.querySelector('#importLater').onclick=()=>{
+      state.importStore?.dismissGuestImport(preview.fingerprint);
+      hideImportOffer();
+      document.querySelector('#authModal').classList.add('hidden');
+    };
+    form.onsubmit=async e=>{
+      e.preventDefault(); clearMessage();
+      const choices={};
+      form.querySelectorAll('input[data-new]').forEach(c=>{choices[c.dataset.key]=c.checked?'device':'skip';});
+      form.querySelectorAll('select[data-key]').forEach(s=>{choices[s.dataset.key]=s.value;});
+      const button=form.querySelector('#importApply');button.disabled=true;
+      try{
+        const outcome=await state.importStore.applyGuestImport(choices,{clearDeviceCopy:form.querySelector('#importClearDevice').checked});
+        hideImportOffer();
+        message('已导入 · Imported: '+outcome.added+' 新增 added, '+outcome.replaced+' 替换 replaced, '+outcome.combined+' 合并 combined; '+outcome.skipped+' 略过 skipped.','success');
+        setTimeout(()=>location.reload(),1200);
+      }catch(error){
+        message('导入失败，资料未更改 · Import failed; nothing was lost: '+error.message,'error');
+        button.disabled=false;
+      }
+    };
+  }
+  function hideImportOffer(){document.querySelector('#guestImportOffer')?.remove();}
+  // Non-blocking prompt shown after sign-in when device guest data has not been reviewed yet.
+  function offerGuestImport(preview){
+    if(!state.user||!preview||preview.decided||!preview.actionable||document.querySelector('#guestImportOffer'))return;
+    const bar=document.createElement('div');
+    bar.id='guestImportOffer';bar.className='guest-import-offer';bar.setAttribute('role','status');
+    bar.innerHTML='<span>本机有 <b>'+preview.actionable+'</b> 项访客研读资料可导入此帐户 · Device study data can be imported</span><button type="button" data-review>查看 · Review</button><button type="button" data-dismiss aria-label="Not now">×</button>';
+    bar.querySelector('[data-review]').onclick=()=>reviewGuestImport();
+    bar.querySelector('[data-dismiss]').onclick=async()=>{hideImportOffer();try{(await importStore()).dismissGuestImport(preview.fingerprint);}catch{}};
+    document.body.appendChild(bar);
   }
 
   async function login(e){
@@ -363,7 +446,7 @@
     get user(){return state.user;},
     get profile(){return state.profile;},
     get preferences(){return state.preferences;},
-    open,savePreferences,saveReadingPosition,getDashboardData,
+    open,savePreferences,saveReadingPosition,getDashboardData,reviewGuestImport,offerGuestImport,
     getPrayerEntries,savePrayerEntry,deletePrayerEntry,
     getSavedStudies,saveStudy,deleteStudy
   };

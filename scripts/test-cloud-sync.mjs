@@ -20,7 +20,7 @@ const client={
  }
 };
 const storage=new Map();
-const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v))};
+const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,String(v)),removeItem:k=>storage.delete(k)};
 const window={MyBibleAuth:{client,user:{id:'u1'}}};
 vm.runInNewContext(fs.readFileSync('backend.js','utf8'),{window,localStorage,console});
 const backend=new window.MyBibleBackend.SupabaseStudyBackend({});
@@ -91,4 +91,53 @@ await firstAgain.init();
 const returned=await firstAgain.loadStudyData();
 assert.equal(returned.notes['Genesis 1:1'].text,'Offline note','Original account restores original data');
 assert.ok(!returned.highlights['John 3:16'],'Other reader highlight stays isolated');
+
+// ---- Reviewed guest import (Batch B) ----
+const countRows=uid=>Object.values(tables).reduce((n,rows)=>n+rows.filter(r=>r.user_id===uid).length,0);
+// A brand-new account on a device that holds guest data must NOT receive it automatically.
+storage.set('csb.notes',JSON.stringify({'Genesis 1:1':{text:'Guest conflict'},'Genesis 1:3':{text:'Guest new'},'Exodus 3:14':{text:'I AM'}}));
+storage.set('csb.bookmarks',JSON.stringify({'Psalm 23:1':{created:1}}));
+storage.set('csb.highlights',JSON.stringify({'John 1:1':{color:'gold'}}));
+window.MyBibleAuth.user={id:'u3'};
+const fresh=new window.MyBibleBackend.SupabaseStudyBackend({});
+await fresh.init();
+const freshData=await fresh.loadStudyData();
+assert.equal(countRows('u3'),0,'Guest data is never auto-uploaded into a new account');
+assert.equal(Object.keys(freshData.notes).length,0,'New account starts with its own (empty) cloud data');
+let preview=await fresh.previewGuestImport(freshData);
+assert.equal(preview.counts.new,5,'Preview lists every guest item as new for an empty account');
+assert.equal(preview.decided,false);
+assert.equal(countRows('u3'),0,'Preview writes nothing');
+// "Not now" remembers this exact dataset; a changed dataset prompts again.
+fresh.dismissGuestImport(preview.fingerprint);
+assert.equal((await fresh.previewGuestImport(freshData)).decided,true,'Dismissed dataset does not prompt again');
+storage.set('csb.highlights',JSON.stringify({'John 1:1':{color:'gold'},'John 3:16':{color:'gold'}}));
+assert.equal((await fresh.previewGuestImport(freshData)).decided,false,'New guest data prompts again');
+// Selective apply: skip one new item.
+let result=await fresh.applyGuestImport({'notes|Exodus 3:14':'skip'});
+assert.equal(result.added,5);assert.equal(result.skipped,1);
+assert.ok(!tables.bible_notes.some(r=>r.user_id==='u3'&&r.verse_ref==='Exodus 3:14'),'Skipped item is not imported');
+assert.ok(tables.bible_bookmarks.some(r=>r.user_id==='u3'&&r.verse_ref==='Psalm 23:1'),'Selected bookmark imported');
+assert.ok(storage.get('csb.notes').includes('I AM'),'Guest copy kept unless the reader asks to remove it');
+// Conflicts: default keeps account; "device" replaces; "both" combines notes.
+window.MyBibleAuth.user={id:'u1'};
+const reviewer=new window.MyBibleBackend.SupabaseStudyBackend({});
+await reviewer.init();
+storage.set('csb.notes',JSON.stringify({'Genesis 1:1':{text:'Device A'},'Genesis 1:3':{text:'Guest new'},'Genesis 2:1':{text:'Device B'}}));
+tables.bible_notes.push({user_id:'u1',verse_ref:'Genesis 2:1',note_text:'Cloud B',updated_at:new Date().toISOString()});
+preview=await reviewer.previewGuestImport();
+assert.equal(preview.items.find(i=>i.ref==='Genesis 1:3').status,'same','Identical entries are recognised');
+assert.equal(preview.items.filter(i=>i.status==='conflict').length,2);
+const before=tables.bible_notes.find(r=>r.user_id==='u1'&&r.verse_ref==='Genesis 1:1').note_text;
+result=await reviewer.applyGuestImport({});
+assert.equal(tables.bible_notes.find(r=>r.user_id==='u1'&&r.verse_ref==='Genesis 1:1').note_text,before,'Default never overwrites account data');
+assert.equal(result.replaced+result.combined,0);
+result=await reviewer.applyGuestImport({'notes|Genesis 1:1':'device','notes|Genesis 2:1':'both'},{clearDeviceCopy:true});
+assert.equal(result.replaced,1);assert.equal(result.combined,1);
+assert.equal(tables.bible_notes.find(r=>r.user_id==='u1'&&r.verse_ref==='Genesis 1:1').note_text,'Device A','Explicit choice replaces');
+const combined=tables.bible_notes.find(r=>r.user_id==='u1'&&r.verse_ref==='Genesis 2:1').note_text;
+assert.ok(combined.startsWith('Cloud B')&&combined.endsWith('Device B'),'Keep both combines account text then device text');
+assert.equal(storage.get('csb.notes'),undefined,'Remove-device-copy option clears guest notes');
+assert.ok(!tables.bible_notes.some(r=>r.user_id==='u3'&&r.note_text==='Device A'),'Import into one account never touches another');
 console.log('PASS cloud sync: non-destructive per-verse saves, targeted delete and queued updates');
+console.log('PASS guest import: no auto-upload, read-only preview, selective apply, conflict choices, dismiss memory');

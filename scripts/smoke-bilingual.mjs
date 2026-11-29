@@ -36,6 +36,7 @@ try{
  await page.context().setOffline(true);
  await page.reload({waitUntil:'domcontentloaded'});
  await page.locator('#bookSelect').waitFor({state:'visible',timeout:25000});
+ await page.waitForFunction(()=>document.querySelectorAll('#bookSelect option').length>=66,{timeout:25000}).catch(()=>{});
  assert.equal(await page.locator('#bookSelect option').count(),66,'Offline Bible book navigation remains available');
  await page.context().setOffline(false);
  assert.deepEqual(errors,[],'Browser runtime errors');

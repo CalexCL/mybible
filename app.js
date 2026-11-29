@@ -61,6 +61,10 @@
     personal.notes = data.notes || {};
     personal.bookmarks = data.bookmarks || {};
     personal.highlights = data.highlights || {};
+    if(backend.name==='supabase'&&backend.previewGuestImport){
+      // Read-only check; the reader decides whether device guest data joins this account.
+      backend.previewGuestImport(data).then(p=>window.MyBibleAuth?.offerGuestImport?.(p)).catch(e=>console.warn('[MyBible] guest import check skipped:',e));
+    }
   }
   function escapeHTML(v=''){ return String(v).replace(/[&<>'"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c])); }
   function toast(msg){ const el=$('#toast'); el.textContent=msg; el.classList.remove('hidden'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.add('hidden'),1800); }
